@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Unbounded", "Golos Text", system-ui, sans-serif;
+  --font-sans: "Golos Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --color-ink-950: #0a0e15;
+  --color-ink-900: #0e141d;
+  --color-ink-850: #121a27;
+  --color-ink-800: #17212f;
+  --color-ink-700: #202d40;
+  --color-ink-600: #2c3c55;
+  --color-ink-500: #3d5170;
+
+  --color-mist-100: #edf1f8;
+  --color-mist-200: #d9e0ec;
+  --color-mist-300: #bcc7d8;
+  --color-mist-400: #9aa7bc;
+  --color-mist-500: #7d8ba2;
+
+  --color-gold-300: #f7d98b;
+  --color-gold-400: #eec258;
+  --color-gold-500: #dfa92f;
+  --color-gold-600: #b3871e;
+
+  --color-good-300: #8ce5b6;
+  --color-good-400: #45cf8d;
+  --color-good-500: #27a86e;
+
+  --color-warn-300: #ffd48c;
+  --color-warn-400: #f5ad3d;
+  --color-warn-500: #d18e1d;
+
+  --color-bad-300: #ffa79e;
+  --color-bad-400: #f26d5f;
+  --color-bad-500: #d04a3e;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--color-ink-950);
+  color: var(--color-mist-100);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    radial-gradient(900px 480px at 88% -8%, rgba(223, 169, 47, 0.09), transparent 62%),
+    radial-gradient(760px 420px at -12% 24%, rgba(64, 116, 196, 0.08), transparent 60%),
+    radial-gradient(640px 520px at 55% 118%, rgba(39, 168, 110, 0.05), transparent 60%),
+    linear-gradient(rgba(233, 237, 245, 0.026) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(233, 237, 245, 0.026) 1px, transparent 1px);
+  background-size: auto, auto, auto, 44px 44px, 44px 44px;
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgba(223, 169, 47, 0.35);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-ink-600) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--color-ink-600);
+  border-radius: 8px;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Плавное раскрытие блоков */
+.acc {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s ease;
+}
+.acc.open {
+  grid-template-rows: 1fr;
+}
+.acc > div {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Появление при скролле */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.55s ease,
+    transform 0.55s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.55);
+  }
+  60% {
+    transform: scale(1.16);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.animate-pop {
+  animation: pop 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.35);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.toast-enter {
+  animation: toast-in 0.28s ease both;
+}
+
+@keyframes shake-x {
+  10%,
+  90% {
+    transform: translateX(-1px);
+  }
+  20%,
+  80% {
+    transform: translateX(2px);
+  }
+  30%,
+  50%,
+  70% {
+    transform: translateX(-4px);
+  }
+  40%,
+  60% {
+    transform: translateX(4px);
+  }
+}
+.animate-shake {
+  animation: shake-x 0.45s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-pop,
+  .toast-enter,
+  .animate-shake {
+    animation: none;
+  }
+}
